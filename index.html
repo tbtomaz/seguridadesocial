@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Conceitual: Sistema de Proteção Social Brasileiro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        /* Cabeçalho personalizado */
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header::before {
+            content: "🏛️";
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3em;
+            opacity: 0.1;
+        }
+
+        .header::after {
+            content: "⚖️";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3em;
+            opacity: 0.1;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header h2 {
+            font-size: 1.5em;
+            font-weight: normal;
+            color: #cbd5e0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .header .professor {
+            font-size: 1.2em;
+            color: #9ae6b4;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 30px;
+            margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .header .decorative-line {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #9ae6b4, transparent);
+            margin: 15px auto 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Layout principal com duas colunas */
+        .exploration-area {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            align-items: stretch;
+        }
+
+        /* Coluna esquerda - Card e navegação */
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card-navigation {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .nav-arrow {
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #2c5282;
+            transition: all 0.3s ease;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-arrow:hover {
+            transform: scale(1.1);
+            background: #2c5282;
+            color: white;
+        }
+
+        .nav-arrow.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .concept-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 8px solid;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card h2 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .concept-card .content {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .relations-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .relations-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .relation-badge {
+            display: inline-block;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin: 3px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Coluna direita - Painel de detalhes e imagem dinâmica */
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .details-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-right: 8px solid;
+            min-height: 250px;
+        }
+
+        .details-panel h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .details-content {
+            line-height: 1.8;
+        }
+
+        .details-content p {
+            margin-bottom: 15px;
+            color: #444;
+        }
+
+        .details-category {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* Container da imagem (agora dinâmico) */
+        .image-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid;
+            display: none; /* Inicialmente escondido */
+        }
+
+        .image-container.visible {
+            display: block; /* Mostra quando visível */
+        }
+
+        .historical-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .historical-image:hover {
+            transform: scale(1.02);
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+        }
+
+        .image-caption a {
+            color: #2c5282;
+            text-decoration: none;
+        }
+
+        .image-caption a:hover {
+            text-decoration: underline;
+        }
+
+        .progress-indicator {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card-indicator {
+            text-align: center;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4299e1, #9f7aea);
+            transition: width 0.3s ease;
+        }
+
+        .preview-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .preview-dot {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .preview-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .preview-dot.active-dot {
+            border-color: #2c5282;
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(44,82,130,0.3);
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: #2c5282;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #2d3748;
+            transform: scale(1.05);
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .color-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        /* Estilos para o Quiz */
+        .quiz-section {
+            margin-top: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .quiz-title {
+            text-align: center;
+            font-size: 2em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .quiz-title::after {
+            content: "📝";
+            margin-left: 10px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #2c5282;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(44,82,130,0.1);
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: #e2e8f0;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #2c5282;
+            color: white;
+            border-color: #1a365d;
+        }
+
+        .option.selected .option-letter {
+            background: white;
+            color: #2c5282;
+        }
+
+        .option-letter {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #2c5282;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .option.selected .option-letter {
+            background: white;
+            color: #2c5282;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .feedback-message {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1em;
+            animation: fadeIn 0.5s ease;
+            display: none;
+        }
+
+        .feedback-message.success {
+            background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+            color: #22543d;
+            border-left: 5px solid #38a169;
+            display: block;
+        }
+
+        .feedback-message.error {
+            background: linear-gradient(135deg, #fed7d7 0%, #fbb6b6 100%);
+            color: #742a2a;
+            border-left: 5px solid #e53e3e;
+            display: block;
+        }
+
+        .feedback-image {
+            max-width: 100px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .quiz-button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 30px;
+            background: #2c5282;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .quiz-button:hover {
+            background: #2d3748;
+            transform: scale(1.05);
+        }
+
+        .quiz-button.reset {
+            background: #718096;
+        }
+
+        .quiz-button.reset:hover {
+            background: #4a5568;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2d3748;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho personalizado com UC e Professora -->
+        <div class="header">
+            <h1>🏛️ UC Sistema de Proteção Social</h1>
+            <h2>Mapa Conceitual Interativo</h2>
+            <div class="professor">👩‍🏫 Profa. Tânia Tomaz</div>
+            <div class="decorative-line"></div>
+        </div>
+
+        <div class="subtitle">Explore os conceitos usando as setas • Detalhes são exibidos ao lado</div>
+
+        <!-- Área principal com duas colunas -->
+        <div class="exploration-area">
+            <!-- Coluna esquerda: Card e navegação -->
+            <div class="left-column">
+                <div class="card-navigation">
+                    <div class="nav-arrow" id="prevArrow" onclick="navigatePrev()">⬅️</div>
+                    <span style="font-weight: bold;">Navegar</span>
+                    <div class="nav-arrow" id="nextArrow" onclick="navigateNext()">➡️</div>
+                </div>
+
+                <div id="currentCardContainer">
+                    <!-- Card atual será inserido aqui via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Coluna direita: Detalhes, imagem e progresso -->
+            <div class="right-column">
+                <div class="details-panel" id="detailsPanel">
+                    <!-- Detalhes serão inseridos aqui -->
+                </div>
+
+                <!-- Container da imagem dinâmico -->
+                <div class="image-container" id="imageContainer">
+                    <!-- Imagem será inserida via JavaScript -->
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="card-indicator" id="cardIndicator"></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="preview-dots" id="previewDots">
+                        <!-- Serão inseridas via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="resetExploration()">🔄 Iniciar exploração</button>
+            <button onclick="showRandomCard()">🎲 Card aleatório</button>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><span class="color-box" style="background: #4299e1;"></span> Pilares da Seguridade</div>
+            <div class="legend-item"><span class="color-box" style="background: #48bb78;"></span> Modelos de Proteção</div>
+            <div class="legend-item"><span class="color-box" style="background: #ed8936;"></span> Teorias</div>
+            <div class="legend-item"><span class="color-box" style="background: #f56565;"></span> Neoliberalismo</div>
+            <div class="legend-item"><span class="color-box" style="background: #9f7aea;"></span> Exemplos/Contexto</div>
+        </div>
+
+        <!-- Seção do Quiz -->
+        <div class="quiz-section" id="quizSection">
+            <h2 class="quiz-title">📋 Teste seus conhecimentos</h2>
+            
+            <div id="quizContainer">
+                <!-- As questões serão inseridas aqui pelo JavaScript -->
+            </div>
+
+            <div class="quiz-controls">
+                <button class="quiz-button" onclick="checkAllAnswers()">✅ Verificar respostas</button>
+                <button class="quiz-button reset" onclick="resetQuiz()">🔄 Refazer quiz</button>
+            </div>
+
+            <div id="scoreDisplay" class="score-display" style="display: none;">
+                <!-- Pontuação será exibida aqui -->
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>UC Sistema de Proteção Social Brasileiro • Profa. Tânia Tomaz • Material didático interativo</p>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos conceitos com imagens específicas
+        const concepts = [
+            {
+                id: 1,
+                title: "🏛️ Seguridade Social (CF/88)",
+                content: "Conjunto integrado de ações do Estado para assegurar direitos à saúde, previdência e assistência social.",
+                relations: ["Saúde", "Previdência", "Assistência Social", "Estado Democrático"],
+                color: "#9f7aea",
+                details: "A Constituição de 1988 instituiu a Seguridade Social como pilar do Estado Democrático de Direito, garantindo proteção social universal. Ela representa um marco na proteção social brasileira, integrando as políticas de saúde, previdência e assistência social em um sistema único e solidário.",
+                image: {
+                    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Promulga%C3%A7%C3%A3o-Constitui%C3%A7%C3%A3o-1988.jpg/800px-Promulga%C3%A7%C3%A3o-Constitui%C3%A7%C3%A3o-1988.jpg",
+                    link: "https://commons.wikimedia.org/wiki/File:Promulga%C3%A7%C3%A3o-Constitui%C3%A7%C3%A3o-1988.jpg",
+                    caption: "📜 Momento Histórico: Promulgação da Constituição de 1988",
+                    borderColor: "#9f7aea"
+                }
+            },
+            {
+                id: 2,
+                title: "🏥 Saúde",
+                content: "Universal e não contributiva. Direito de todos e dever do Estado. Ex: SUS",
+                relations: ["Seguridade Social (CF/88)", "Modelo Assistencial"],
+                color: "#4299e1",
+                details: "O SUS é um dos maiores sistemas públicos de saúde do mundo, atendendo universalmente sem necessidade de contribuição. Baseado nos princípios de universalidade, integralidade e equidade, garante acesso gratuito a ações e serviços de saúde para toda a população. A 8ª Conferência Nacional de Saúde (CNS) é considerada um marco na história das conferências e para a saúde pública no Brasil. Realizada em 1986, ela foi a primeira Conferência Nacional da Saúde aberta à sociedade e seu relatório final serviu de base para o capítulo sobre Saúde na Constituição Federal de 1988, resultando na criação do Sistema Único de Saúde (SUS).",
+                image: {
+                    url: "https://www.gov.br/conselho-nacional-de-saude/pt-br/assuntos/noticias/2019/imagens/abril/8a-conferencia-nacional-de-saude-quando-o-sus-ganhou-forma/conferencia-2.jpg",
+                    link: "https://www.gov.br/conselho-nacional-de-saude/pt-br/assuntos/noticias/2019/8a-conferencia-nacional-de-saude-quando-o-sus-ganhou-forma",
+                    caption: "🏥 8ª Conferência Nacional de Saúde (1986) - Marco do SUS",
+                    borderColor: "#4299e1"
+                }
+            },
+            {
+                id: 3,
+                title: "💼 Previdência Social",
+                content: "Contributiva e obrigatória. Ex: INSS, aposentadorias",
+                relations: ["Seguridade Social (CF/88)", "Modelo Contributivo", "Reforma da Previdência"],
+                color: "#4299e1",
+                details: "A Previdência Social é baseada em contribuições para garantir renda na aposentadoria, invalidez ou morte. Funciona como um seguro social, onde o trabalhador contribui durante a vida laboral para ter proteção na velhice ou em situações de risco social. A Previdência é composta por dois regimes: o RGPS (INSS) abrange os trabalhadores da iniciativa privada (CLT e autônomos), sendo o regime geral obrigatório do país. E o RPPS é exclusivo para servidores públicos de cargos efetivos, gerido por cada ente federativo (União, Estados ou Municípios). Enquanto o primeiro é centralizado no governo federal, o segundo possui regras e caixas próprios para o funcionalismo estatutário.",
+                image: {
+                    url: "https://www.gov.br/inss/pt-br/noticias/noticias/regras-de-transicao-mudam-os-requisitos-para-aposentadoria-em-2026/@@images/1c8c6b74-650f-4c3b-b249-527b6723f09d.jpeg",
+                    link: "https://www.gov.br/inss/pt-br/noticias/noticias/regras-de-transicao-mudam-os-requisitos-para-aposentadoria-em-2026",
+                    caption: "📊 Novas regras de aposentadoria para 2026",
+                    borderColor: "#4299e1"
+                }
+            },
+            {
+                id: 4,
+                title: "🤝 Assistência Social",
+                content: "Não contributiva, voltada a quem precisa. Ex: BPC, CRAS",
+                relations: ["Seguridade Social (CF/88)", "Modelo Assistencial"],
+                color: "#4299e1",
+                details: "Diferente da previdência, ela foca na população em situação de vulnerabilidade, oferecendo serviços e benefícios para o enfrentamento de desigualdades e a garantia de direitos básicos. Seu principal braço operacional é o SUAS (Sistema Único de Assistência Social), que gerencia programas fundamentais como o Bolsa Família e o BPC (Benefício de Prestação Continuada).",
+                image: null
+            },
+            {
+                id: 5,
+                title: "💰 Modelo Contributivo",
+                content: "Acesso vinculado à contribuição prévia. Lógica securitária.",
+                relations: ["Previdência", "Teoria Corporativista"],
+                color: "#48bb78",
+                details: "Baseado no princípio do seguro: quem contribui tem direito. Típico de modelos bismarckianos, onde os benefícios são financiados pelas contribuições de empregados e empregadores, criando uma relação direta entre contribuição e benefício.",
+                image: null
+            },
+            {
+                id: 6,
+                title: "🎯 Modelo Assistencial",
+                content: "Acesso baseado na necessidade. Lógica redistributiva.",
+                relations: ["Assistência Social", "Saúde", "Teoria Social-democrata"],
+                color: "#48bb78",
+                details: "Focado na proteção de grupos vulneráveis, financiado por impostos gerais. Busca reduzir desigualdades através de transferências de renda e serviços sociais, independentemente de contribuição prévia, baseando-se no princípio da solidariedade social.",
+                image: null
+            },
+            {
+                id: 7,
+                title: "📚 Teoria Liberal",
+                content: "Mínimo estatal, mercado como centro. Ex: EUA",
+                relations: ["Neoliberalismo", "Reforma da Previdência"],
+                color: "#ed8936",
+                details: "Estado mínimo, proteção social residual, forte ênfase na responsabilidade individual. Neste modelo, o mercado é o principal provedor de bem-estar, com o Estado atuando apenas como última instância para os mais necessitados.",
+                image: null
+            },
+            {
+                id: 8,
+                title: "🏢 Teoria Corporativista",
+                content: "Baseado em status e contribuição. Ex: Alemanha",
+                relations: ["Modelo Contributivo"],
+                color: "#ed8936",
+                details: "Sistema segmentado por categorias profissionais, com benefícios atrelados ao trabalho. Originário dos regimes bismarckianos, mantém as diferenças de status social através de esquemas de seguro social diferenciados por ocupação e renda.",
+                image: null
+            },
+            {
+                id: 9,
+                title: "🌍 Teoria Social-democrata",
+                content: "Universalista, forte Estado. Ex: Suécia",
+                relations: ["Modelo Assistencial", "Saúde"],
+                color: "#ed8936",
+                details: "Busca a igualdade através de serviços universais e generosos financiados por impostos. Inspirado no modelo beveridgiano, promove a desmercadorização do bem-estar, garantindo direitos sociais independentemente da participação no mercado.",
+                image: null
+            },
+            {
+                id: 10,
+                title: "📉 Neoliberalismo",
+                content: "Estado mínimo, eficiência fiscal, individualização dos riscos.",
+                relations: ["Teoria Liberal", "Reforma da Previdência", "Privatização"],
+                color: "#f56565",
+                details: "Corrente que influencia reformas sociais desde os anos 1990, priorizando ajuste fiscal e mercado. Defende a redução do papel do Estado na economia e nas políticas sociais, transferindo responsabilidades para o setor privado e para os indivíduos.",
+                image: null
+            },
+            {
+                id: 11,
+                title: "⚖️ Reforma da Previdência",
+                content: "EC 103/2019 - aumento da idade mínima, regras mais rígidas.",
+                relations: ["Previdência", "Neoliberalismo", "Teoria Liberal"],
+                color: "#9f7aea",
+                details: "Exemplo concreto de aplicação de princípios neoliberais na política social brasileira. Estabeleceu idade mínima de 65 anos para homens e 62 para mulheres, regras de transição, e alterou o cálculo dos benefícios, tornando mais rigoroso o acesso à aposentadoria.",
+                image: null
+            },
+            {
+                id: 12,
+                title: "🏛️ Estado Democrático",
+                content: "CF/88 consagra o Estado Democrático de Direito com viés social.",
+                relations: ["Seguridade Social (CF/88)"],
+                color: "#9f7aea",
+                details: "Base para a construção de políticas sociais universais e redistributivas. A Constituição de 1988 estabeleceu fundamentos como cidadania, dignidade da pessoa humana e valores sociais do trabalho, orientando a construção de um Estado de bem-estar social no Brasil.",
+                image: null
+            }
+        ];
+
+        // Dados do Quiz
+        const quizQuestions = [
+            {
+                id: 1,
+                question: "Qual foi o ano de promulgação da Constituição que instituiu a Seguridade Social no Brasil?",
+                options: ["1985", "1988", "1990", "1989", "1987"],
+                correct: 1, // Índice da resposta correta (0-4)
+                explanation: "A Constituição Federal foi promulgada em 1988, conhecida como 'Constituição Cidadã'."
+            },
+            {
+                id: 2,
+                question: "Quais são os três pilares da Seguridade Social no Brasil?",
+                options: [
+                    "Saúde, Educação e Previdência",
+                    "Saúde, Previdência e Assistência Social",
+                    "Assistência Social, Educação e Trabalho",
+                    "Previdência, Trabalho e Saúde",
+                    "Saúde, Assistência Social e Educação"
+                ],
+                correct: 1,
+                explanation: "A Seguridade Social é composta por: Saúde (universal), Previdência (contributiva) e Assistência Social (não contributiva)."
+            },
+            {
+                id: 3,
+                question: "Qual modelo de proteção social é caracterizado pelo acesso baseado na necessidade, sem exigência de contribuição prévia?",
+                options: [
+                    "Modelo Contributivo",
+                    "Modelo Liberal",
+                    "Modelo Corporativista",
+                    "Modelo Assistencial",
+                    "Modelo Bismarckiano"
+                ],
+                correct: 3,
+                explanation: "O Modelo Assistencial foca na proteção de grupos vulneráveis, financiado por impostos gerais."
+            },
+            {
+                id: 4,
+                question: "Qual teoria de bem-estar social é caracterizada pelo Estado mínimo e mercado como centro?",
+                options: [
+                    "Teoria Social-democrata",
+                    "Teoria Corporativista",
+                    "Teoria Liberal",
+                    "Teoria Marxista",
+                    "Teoria Keynesiana"
+                ],
+                correct: 2,
+                explanation: "A Teoria Liberal prega Estado mínimo, proteção social residual e forte ênfase na responsabilidade individual."
+            },
+            {
+                id: 5,
+                question: "O que estabeleceu a Reforma da Previdência (EC 103/2019)?",
+                options: [
+                    "Redução da idade mínima para aposentadoria",
+                    "Aumento da idade mínima e regras mais rígidas",
+                    "Extinção da aposentadoria por idade",
+                    "Privatização total do INSS",
+                    "Criação do BPC"
+                ],
+                correct: 1,
+                explanation: "A EC 103/2019 estabeleceu idade mínima de 65 anos para homens e 62 para mulheres, além de regras de transição."
+            }
+        ];
+
+        let currentIndex = 0; // Índice do card atual
+        let userAnswers = new Array(quizQuestions.length).fill(null); // Respostas do usuário
+
+        // Função para mostrar um card específico e seus detalhes
+        function showCard(index) {
+            const concept = concepts[index];
+            const cardContainer = document.getElementById('currentCardContainer');
+            const detailsPanel = document.getElementById('detailsPanel');
+            const imageContainer = document.getElementById('imageContainer');
+            
+            // Criar card principal
+            cardContainer.innerHTML = `
+                <div class="concept-card" style="border-left-color: ${concept.color}">
+                    <h2>${concept.title}</h2>
+                    <div class="content">${concept.content}</div>
+                    <div class="relations-section">
+                        <div class="relations-title">🔗 Relações com outros conceitos:</div>
+                        <div>
+                            ${concept.relations.map(r => `<span class="relation-badge">${r}</span>`).join(' ')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Criar painel de detalhes ao lado
+            detailsPanel.innerHTML = `
+                <h3 style="color: ${concept.color}">📋 Detalhamento</h3>
+                <div class="details-content">
+                    <p>${concept.details}</p>
+                    <span class="details-category" style="background: ${concept.color}20; color: ${concept.color}">
+                        ${getCategory(concept.color)}
+                    </span>
+                </div>
+            `;
+            detailsPanel.style.borderRightColor = concept.color;
+
+            // Gerenciar imagem (se existir)
+            if (concept.image) {
+                imageContainer.innerHTML = `
+                    <a href="${concept.image.link}" target="_blank">
+                        <img 
+                            src="${concept.image.url}" 
+                            alt="${concept.image.caption}" 
+                            class="historical-image"
+                            title="Clique para ver a fonte"
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/400x200?text=Imagem+indispon%C3%ADvel';"
+                        >
+                    </a>
+                    <div class="image-caption">
+                        ${concept.image.caption}<br>
+                        <small>Fonte: <a href="${concept.image.link}" target="_blank">Clique aqui</a></small>
+                    </div>
+                `;
+                imageContainer.style.borderColor = concept.image.borderColor;
+                imageContainer.classList.add('visible');
+            } else {
+                imageContainer.classList.remove('visible');
+                imageContainer.innerHTML = ''; // Limpa conteúdo
+            }
+
+            // Atualizar indicador
+            document.getElementById('cardIndicator').innerHTML = 
+                `📌 <strong>${concept.title}</strong> • ${index + 1} de ${concepts.length}`;
+            
+            // Atualizar barra de progresso
+            const progress = ((index + 1) / concepts.length) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+
+            // Atualizar setas (desabilitar se for primeiro/último)
+            document.getElementById('prevArrow').classList.toggle('disabled', index === 0);
+            document.getElementById('nextArrow').classList.toggle('disabled', index === concepts.length - 1);
+
+            // Atualizar bolinhas de preview
+            updatePreviewDots(index);
+        }
+
+        // Função para renderizar o quiz
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quizContainer');
+            let quizHTML = '';
+
+            quizQuestions.forEach((q, qIndex) => {
+                quizHTML += `
+                    <div class="question-card" id="question-${q.id}">
+                        <div class="question-text">${q.id}. ${q.question}</div>
+                        <div class="options-container" id="options-${q.id}">
+                `;
+
+                q.options.forEach((option, oIndex) => {
+                    const letter = String.fromCharCode(65 + oIndex); // A, B, C, D, E
+                    quizHTML += `
+                        <div class="option" onclick="selectOption(${qIndex}, ${oIndex})" id="option-${q.id}-${oIndex}">
+                            <span class="option-letter">${letter}</span>
+                            <span class="option-text">${option}</span>
+                        </div>
+                    `;
+                });
+
+                quizHTML += `
+                        </div>
+                        <div class="feedback-message" id="feedback-${q.id}"></div>
+                    </div>
+                `;
+            });
+
+            quizContainer.innerHTML = quizHTML;
+        }
+
+        // Função para selecionar uma opção
+        function selectOption(questionIndex, optionIndex) {
+            const question = quizQuestions[questionIndex];
+            userAnswers[questionIndex] = optionIndex;
+
+            // Remover seleção anterior
+            for (let i = 0; i < 5; i++) {
+                const opt = document.getElementById(`option-${question.id}-${i}`);
+                if (opt) {
+                    opt.classList.remove('selected');
+                }
+            }
+
+            // Adicionar classe selected à opção escolhida
+            const selectedOption = document.getElementById(`option-${question.id}-${optionIndex}`);
+            if (selectedOption) {
+                selectedOption.classList.add('selected');
+            }
+
+            // Esconder feedback anterior
+            const feedbackDiv = document.getElementById(`feedback-${question.id}`);
+            feedbackDiv.style.display = 'none';
+            feedbackDiv.className = 'feedback-message';
+        }
+
+        // Função para verificar todas as respostas
+        function checkAllAnswers() {
+            let correctCount = 0;
+
+            quizQuestions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const feedbackDiv = document.getElementById(`feedback-${question.id}`);
+                
+                if (userAnswer === null) {
+                    // Usuário não respondeu
+                    feedbackDiv.className = 'feedback-message error';
+                    feedbackDiv.innerHTML = `
+                        <img src="https://via.placeholder.com/50x50?text=⚠️" class="feedback-image" alt="Atenção">
+                        <strong>Ops!</strong> Você não respondeu esta questão. Tente novamente!
+                    `;
+                } else if (userAnswer === question.correct) {
+                    // Resposta correta
+                    correctCount++;
+                    feedbackDiv.className = 'feedback-message success';
+                    feedbackDiv.innerHTML = `
+                        <img src="https://via.placeholder.com/50x50?text=✅" class="feedback-image" alt="Acertou!">
+                        <strong>Parabéns!</strong> Você acertou! 🎉<br>
+                        <small>${question.explanation}</small>
+                    `;
+                } else {
+                    // Resposta errada
+                    const correctLetter = String.fromCharCode(65 + question.correct);
+                    feedbackDiv.className = 'feedback-message error';
+                    feedbackDiv.innerHTML = `
+                        <img src="https://via.placeholder.com/50x50?text=❌" class="feedback-image" alt="Errou!">
+                        <strong>Que pena!</strong> Você errou. A resposta correta é a alternativa ${correctLetter}.<br>
+                        <small>${question.explanation}</small>
+                        <br><span style="font-size: 1.2em;">🌟 Continue tentando! Você vai conseguir!</span>
+                    `;
+                }
+
+                feedbackDiv.style.display = 'block';
+            });
+
+            // Mostrar pontuação
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            scoreDisplay.style.display = 'block';
+            
+            if (correctCount === quizQuestions.length) {
+                scoreDisplay.innerHTML = `
+                    🏆 <strong>PARABÉNS!</strong> Você acertou todas as ${correctCount} questões! 🏆<br>
+                    <span style="font-size: 0.9em;">🎓 Você é um mestre em Proteção Social!</span>
+                `;
+                scoreDisplay.style.background = 'linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%)';
+            } else {
+                scoreDisplay.innerHTML = `
+                    📊 Você acertou <strong>${correctCount}</strong> de ${quizQuestions.length} questões.<br>
+                    <span style="font-size: 0.9em;">💪 Continue estudando e tente novamente!</span>
+                `;
+                scoreDisplay.style.background = 'white';
+            }
+        }
+
+        // Função para resetar o quiz
+        function resetQuiz() {
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            
+            // Remover seleções
+            quizQuestions.forEach(question => {
+                for (let i = 0; i < 5; i++) {
+                    const opt = document.getElementById(`option-${question.id}-${i}`);
+                    if (opt) {
+                        opt.classList.remove('selected');
+                    }
+                }
+                
+                // Esconder feedback
+                const feedbackDiv = document.getElementById(`feedback-${question.id}`);
+                feedbackDiv.style.display = 'none';
+                feedbackDiv.className = 'feedback-message';
+            });
+
+            // Esconder pontuação
+            document.getElementById('scoreDisplay').style.display = 'none';
+        }
+
+        // Navegação
+        function navigatePrev() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showCard(currentIndex);
+            }
+        }
+
+        function navigateNext() {
+            if (currentIndex < concepts.length - 1) {
+                currentIndex++;
+                showCard(currentIndex);
+            }
+        }
+
+        // Criar bolinhas de preview
+        function createPreviewDots() {
+            const container = document.getElementById('previewDots');
+            container.innerHTML = '';
+            
+            concepts.forEach((concept, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'preview-dot';
+                dot.style.backgroundColor = concept.color;
+                dot.setAttribute('onclick', `jumpToCard(${index})`);
+                dot.setAttribute('title', concept.title);
+                container.appendChild(dot);
+            });
+        }
+
+        // Atualizar bolinhas (destacar atual)
+        function updatePreviewDots(activeIndex) {
+            const dots = document.querySelectorAll('.preview-dot');
+            dots.forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.classList.add('active-dot');
+                } else {
+                    dot.classList.remove('active-dot');
+                }
+            });
+        }
+
+        // Pular para um card específico
+        function jumpToCard(index) {
+            currentIndex = index;
+            showCard(currentIndex);
+        }
+
+        // Resetar exploração (voltar ao primeiro card)
+        function resetExploration() {
+            currentIndex = 0;
+            showCard(currentIndex);
+        }
+
+        // Mostrar card aleatório
+        function showRandomCard() {
+            currentIndex = Math.floor(Math.random() * concepts.length);
+            showCard(currentIndex);
+        }
+
+        // Categoria baseada na cor
+        function getCategory(color) {
+            const categories = {
+                '#4299e1': 'Pilar da Seguridade Social',
+                '#48bb78': 'Modelo de Proteção Social',
+                '#ed8936': 'Teoria de Bem-Estar Social',
+                '#f56565': 'Neoliberalismo',
+                '#9f7aea': 'Exemplo/Contexto Histórico'
+            };
+            return categories[color] || 'Conceito Geral';
+        }
+
+        // Inicializar
+        createPreviewDots();
+        resetExploration();
+        renderQuiz();
+    </script>
+</body>
+</html>
